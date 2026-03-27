@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Earnout Model</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Deal Modeling</p>
+          <h1>Earnout Model</h1>
+          <p class="hero-copy">
+            Enter the deal terms, then model how the earnout behaves across future years based on
+            achieved SDE.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-stat">
+            <span>Structure</span>
+            <strong>Forgivable seller note</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Logic</span>
+            <strong>Multiplier on SDE above hurdle</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Inputs</p>
+            <h2>Deal Assumptions</h2>
+          </div>
+          <button id="loadSample" class="ghost">Load Spreadsheet Example</button>
+        </div>
+        <div class="input-grid">
+          <label>
+            Purchase Price
+            <input id="purchasePrice" type="number" step="1000" value="5000000" />
+          </label>
+          <label>
+            Current SDE
+            <input id="currentSDE" type="number" step="1000" value="1000000" />
+          </label>
+          <label>
+            Seller Historical SDE
+            <input id="historicalSDE" type="number" step="1000" value="1300000" />
+          </label>
+          <label>
+            Primary Debt (%)
+            <input id="primaryDebtPct" type="number" step="0.1" value="90" />
+          </label>
+          <label>
+            Seller Note (%)
+            <input id="sellerNotePct" type="number" step="0.1" value="0" />
+          </label>
+          <label>
+            Primary Debt Rate (%)
+            <input id="primaryDebtRate" type="number" step="0.1" value="10" />
+          </label>
+          <label>
+            Primary Debt Amortization (Years)
+            <input id="primaryDebtAmortYears" type="number" min="1" step="1" value="10" />
+          </label>
+          <label>
+            Seller Note Rate (%)
+            <input id="sellerNoteRate" type="number" step="0.1" value="8" />
+          </label>
+          <label>
+            Seller Note Amortization (Years)
+            <input id="sellerNoteAmortYears" type="number" min="1" step="1" value="5" />
+          </label>
+          <label>
+            Earnout Years
+            <input id="earnoutYears" type="number" min="1" max="10" value="4" />
+          </label>
+          <label>
+            Starting Year
+            <input id="startYear" type="number" value="2026" />
+          </label>
+        </div>
+        <p id="structureWarning" class="warning" hidden></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Outputs</p>
+            <h2>Deal Economics</h2>
+          </div>
+          <button id="runModel">Update Model</button>
+        </div>
+        <div id="kpiGrid" class="kpi-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Annual Model</p>
+            <h2>Earnout Schedule</h2>
+          </div>
+          <p class="section-copy">Enter the achieved SDE for each future year.</p>
+        </div>
+        <div id="scheduleInputs"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Sensitivity</p>
+            <h2>Scenario Analysis</h2>
+          </div>
+          <p class="section-copy">Modeled from the spreadsheet logic using the hurdle and cap.</p>
+        </div>
+        <div id="scenarioTable"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Results</p>
+            <h2>Year-by-Year Output</h2>
+          </div>
+        </div>
+        <div id="resultsTable"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cash Flow</p>
+            <h2>Buyer Cash Flow by Year</h2>
+          </div>
+          <p class="section-copy">Shows at-close equity plus any yearly earnout payments.</p>
+        </div>
+        <div id="cashflowTable"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
